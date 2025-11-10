@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "enabled": { "type": "boolean" },
+    "useBurpProxy": { "type": "boolean" },
+    "addContainerHeader": { "type": "boolean" },
+    "injectToolbox": { "type": "boolean" },
+    "logPostMessage": { "type": "boolean" },
+    "removeSecurityHeaders": { "type": "boolean" },
+    "burpProxyHost": { "type": "string" },
+    "burpProxyPort": { "type": "string" },
+    "activeToolbox": { "type": ["string", "null"] },
+    "savedToolbox": { "type": "object" },
+    "devToolDual": { "type": "boolean" },
+    "activeMessageFunc": { "type": "string" },
+    "savedMessageFunc": { "type": "object" },
+    "containers": {
+      "type": "object",
+      "properties": {
+        "list": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "color": { "type": "string" },
+              "note": { "type": "string" },
+              "headers": { "type": "array" },
+              "matchAndReplace": { "type": "array" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

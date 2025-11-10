@@ -47,8 +47,9 @@ return data
 
 const config = {
     async get(key) {
-        const r = await browser.storage.local.get(key)
-        return r[key] ?? defaultConfig[key]
+        const managed = await browser.storage.managed.get(key).catch(() => ({}));
+        const local = await browser.storage.local.get(key)
+        return local[key] ?? managed[key] ?? defaultConfig[key];
     },
     async set(key, value) {
         return await browser.storage.local.set({ [key]: value })

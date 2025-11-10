@@ -46,6 +46,9 @@
     ]
   },
   "devtools_page": "src/devtools/index.html",
+  "storage": {
+    "managed_schema": "schema.json"
+  },
   "content_scripts": [
     {
       "run_at": "document_start",
